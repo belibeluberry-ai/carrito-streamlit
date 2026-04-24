@@ -1,0 +1,22 @@
+import streamlit as st
+import time
+
+st.title("Simulación de Movimiento en Streamlit 🏎️")
+
+# Configuramos el área donde aparecerá el carrito
+pista = st.empty()
+
+# Botón para iniciar la carrera
+if st.button("¡Arrancar motores!"):
+    # El bucle controla la posición (0 a 100)
+    for i in range(0, 101, 2):
+        # Usamos Markdown para mover el emoji usando espacios
+        # ' ' * i genera el desplazamiento a la derecha
+        pista.markdown(f"## {'&nbsp;' * i} 🏎️", unsafe_allow_html=True)
+        
+        # Un pequeño delay para que el ojo humano vea el movimiento
+        time.sleep(0.05)
+    
+    st.success("¡Llegaste a la meta! 🏁")
+else:
+    pista.markdown("## 🏎️ (Presiona el botón para moverme)")
